@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dynamic Weather App</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">             
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-default">
+
+  <main class="app-container">
+    <!-- Search Header -->
+    <header class="search-section">
+      <form id="search-form" class="search-form">
+        <input 
+          type="text" 
+          id="city-input" 
+          placeholder="Search city (e.g., Pakistan, Germany)..." 
+          autocomplete="off"
+        />
+        <button type="submit" aria-label="Search city">
+          <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+      </form>
+    </header>
+
+    <!-- Feedback States: Loading & Error -->
+    <div id="loader" class="loader-container hidden">
+      <div class="spinner"></div>
+      <p>Detecting atmospheric conditions...</p>
+    </div>
+
+    <div id="error-message" class="error-card hidden">
+      <span class="error-icon">⚠️</span>
+      <p id="error-text">Unable to locate city. Please verify your spelling.</p>
+    </div>
+
+    <!-- Main Weather Display Card -->
+    <article id="weather-card" class="weather-card hidden">
+      <div class="location-header">
+        <h1 id="city-name">City Name</h1>
+        <p id="country-code">Country</p>
+      </div>
+
+      <div class="weather-visual">
+        <div id="weather-icon" class="weather-icon">☀️</div>
+        <p id="weather-condition" class="weather-condition">Sunny</p>
+      </div>
+
+      <div class="temperature-container">
+        <span id="temperature" class="temperature">--</span>
+        <span class="degree-unit">°C</span>
+      </div>
+
+      <!-- Secondary Atmospheric Metrics -->
+      <footer class="weather-details-grid">
+        <div class="detail-item">
+          <span class="detail-label">Humidity</span>
+          <span id="humidity" class="detail-value">--%</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Wind Speed</span>
+          <span id="wind-speed" class="detail-value">-- m/s</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Feels Like</span>
+          <span id="feels-like" class="detail-value">--°C</span>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <script src="js.js"></script>                                                                
+</body>
+</html>
